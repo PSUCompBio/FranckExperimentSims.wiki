@@ -1,0 +1,14 @@
+**Avizo**
+Avizo is a commercial software used for high performance 3D visualization and analysis. It is widely used in scientific and industrial data. One of the main features of Avizo that helped made this research possible was segmenting. Image segmentation refers to the partitioning of an image into many segments, or sets of pixels, known as super-pixels12. Segmentation allows users to simplify and change the representation of an image into something that is more useful12. In this research Avizo was used to create a surface from a stack of images. The Franck Lab from Brown University sent us high resolution images of the control experiment, where a neuron was embedded in the collagen gel and experienced quasi-static loading. Using this stack of seventy-seven images and Avizo, a surface was created. 
+
+Once imported into Avizo, it is much easier to visualize the neuron. Creating the surface of a complicated structure like a neuron, including the dendrites and axon, could be very difficult. Using the Avizo "magic wand" feature and a binary (black and white) image, it only took minimal manual labor to create a surface.
+
+Since the single neuronal image was taken from a cluster of images, it made it more difficult to distinguish what parts of this surface were truly parts of the neuron and which ones where part of the neuronal network, but not involved with the single neuron. Creating a mesh from this surface would be nearly impossible. There were many gaps between dendrites and pieces that were not associated with the neuron that were present. These would all create issues in the meshing software, ANSYS ICEM-CFD. 
+
+These gaps meant another software had to be used in order to clean up the surface.  Meshes cannot be created properly in the presence of wholes, which makes meshing complex geometries one of the largest obstacles in computational modeling. This has posed a threat especially in the modeling of neurons.
+
+**Blender**
+Blender is a free and open source 3D creation suite. It is used in modeling, rigging, simulation, rendering, compositing, and motion tracking13. It is often used in video and gaming creation. For the purpose of this experiment it helped in manually editing faulty parts of the surface in order to prepare it for meshing. By going into Blender it was much easier to see which parts of the surface were actually attached to the cell's soma. Those that were seen as unattached were thought to have been from other neurons embedded within the gel. They were deleted. Blender also has a feature where one can select all non-manifolds in a surface. 
+
+Through this, Blender allowed for all holes to be fixed manually. This also highlighted any edges that were uneven and sharp, which would have also created issues upon meshing. The resultant surface can be seen in Figure 15 as seen in Blender. This created surface was exported as an STL file which is compatible with the meshing software used.
+
